@@ -1,0 +1,880 @@
+{
+    "architecture_design": {
+        "tier_1_product": 35.0,
+        "tier_2_consulting": 30.0,
+        "tier_3_service": 6.0,
+        "all_time_median": 7.0
+    },
+    "mysql": {
+        "tier_1_product": 27.5,
+        "tier_2_consulting": 18.0,
+        "tier_3_service": 7.5,
+        "all_time_median": 10.5
+    },
+    "django": {
+        "tier_1_product": 27.5,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 6.0,
+        "all_time_median": 20.0
+    },
+    "dashboards": {
+        "tier_1_product": 20.0,
+        "tier_2_consulting": 16.5,
+        "tier_3_service": 6.5,
+        "all_time_median": 12.0
+    },
+    "production support": {
+        "tier_1_product": 27.5,
+        "tier_2_consulting": 17.5,
+        "tier_3_service": 11.0,
+        "all_time_median": 12.0
+    },
+    "leadership": {
+        "tier_1_product": 37.5,
+        "tier_2_consulting": 23.75,
+        "tier_3_service": 8.5,
+        "all_time_median": 15.5
+    },
+    "automation": {
+        "tier_1_product": 47.5,
+        "tier_2_consulting": 19.0,
+        "tier_3_service": 8.25,
+        "all_time_median": 15.0
+    },
+    "web api": {
+        "tier_1_product": 31.25,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 9.375,
+        "all_time_median": 15.0
+    },
+    "etl": {
+        "tier_1_product": 29.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 10.5,
+        "all_time_median": 18.0
+    },
+    "oracle fusion": {
+        "tier_1_product": 25.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 20.0
+    },
+    "react": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 9.75,
+        "all_time_median": 17.0
+    },
+    "adobe premiere": {
+        "tier_3_service": 4.75,
+        "all_time_median": 4.75
+    },
+    "rag": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 22.25,
+        "tier_3_service": 10.0,
+        "all_time_median": 24.5
+    },
+    "spark": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 17.0,
+        "all_time_median": 20.0
+    },
+    "manual testing": {
+        "tier_2_consulting": 14.5,
+        "tier_3_service": 6.0,
+        "all_time_median": 7.5
+    },
+    "nextjs": {
+        "tier_1_product": 32.5,
+        "tier_2_consulting": 14.0,
+        "tier_3_service": 6.0,
+        "all_time_median": 13.0
+    },
+    "pyspark": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 12.0,
+        "all_time_median": 20.0
+    },
+    "microservices": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 11.0,
+        "all_time_median": 19.0
+    },
+    "large language": {
+        "tier_1_product": 31.25,
+        "tier_2_consulting": 25.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 26.25
+    },
+    "project_management": {
+        "tier_1_product": 27.5,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 15.0
+    },
+    "vuejs": {
+        "tier_1_product": 40.0,
+        "tier_2_consulting": 21.25,
+        "tier_3_service": 8.0,
+        "all_time_median": 15.0
+    },
+    "full stack": {
+        "tier_1_product": 42.5,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 9.5,
+        "all_time_median": 15.0
+    },
+    "data science": {
+        "tier_1_product": 35.0,
+        "tier_2_consulting": 21.0,
+        "tier_3_service": 8.5,
+        "all_time_median": 15.0
+    },
+    "jenkins": {
+        "tier_1_product": 21.0,
+        "tier_2_consulting": 19.0,
+        "tier_3_service": 9.5,
+        "all_time_median": 15.0
+    },
+    "performance_testing": {
+        "tier_1_product": 25.0,
+        "tier_2_consulting": 15.5,
+        "tier_3_service": 10.0,
+        "all_time_median": 15.0
+    },
+    "csharp": {
+        "tier_1_product": 32.5,
+        "tier_2_consulting": 22.5,
+        "tier_3_service": 10.0,
+        "all_time_median": 18.0
+    },
+    "ml": {
+        "tier_1_product": 35.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 20.0
+    },
+    "powershell": {
+        "tier_2_consulting": 24.5,
+        "tier_3_service": 8.25,
+        "all_time_median": 15.0
+    },
+    "azure": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 25.0,
+        "tier_3_service": 12.0,
+        "all_time_median": 20.0
+    },
+    "integration": {
+        "tier_1_product": 38.75,
+        "tier_2_consulting": 17.0,
+        "tier_3_service": 11.25,
+        "all_time_median": 20.0
+    },
+    "sap abap": {
+        "tier_1_product": 27.5,
+        "tier_2_consulting": 15.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 15.0
+    },
+    "software_engineering": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 18.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 14.5
+    },
+    "sap mm": {
+        "tier_1_product": 57.5,
+        "tier_2_consulting": 19.2,
+        "tier_3_service": 16.0,
+        "all_time_median": 18.0
+    },
+    "embedded_systems": {
+        "tier_1_product": 37.5,
+        "tier_2_consulting": 17.0,
+        "tier_3_service": 5.0,
+        "all_time_median": 15.0
+    },
+    "qa_automation": {
+        "tier_1_product": 16.0,
+        "tier_2_consulting": 16.5,
+        "tier_3_service": 9.125,
+        "all_time_median": 14.0
+    },
+    "salesforce": {
+        "tier_1_product": 37.5,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 12.0,
+        "all_time_median": 17.0
+    },
+    "hibernate": {
+        "tier_1_product": 40.0,
+        "tier_2_consulting": 21.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 18.0
+    },
+    "kafka": {
+        "tier_1_product": 37.5,
+        "tier_2_consulting": 21.25,
+        "tier_3_service": 15.0,
+        "all_time_median": 20.0
+    },
+    "system support": {
+        "tier_3_service": 5.0,
+        "all_time_median": 5.0
+    },
+    "databricks": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 12.0,
+        "all_time_median": 21.0
+    },
+    "cybersecurity": {
+        "tier_1_product": 23.75,
+        "tier_2_consulting": 21.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 18.0
+    },
+    "typescript": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 18.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 15.0
+    },
+    "azure databricks": {
+        "tier_1_product": 25.0,
+        "tier_2_consulting": 22.0,
+        "tier_3_service": 12.0,
+        "all_time_median": 18.0
+    },
+    "storage": {
+        "tier_1_product": 18.5,
+        "tier_2_consulting": 25.0,
+        "tier_3_service": 13.0,
+        "all_time_median": 15.0
+    },
+    "power automate": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 18.5,
+        "tier_3_service": 15.5,
+        "all_time_median": 19.0
+    },
+    "compliance": {
+        "tier_2_consulting": 22.5,
+        "tier_3_service": 9.75,
+        "all_time_median": 12.0
+    },
+    "healthcare": {
+        "tier_1_product": 42.5,
+        "tier_2_consulting": 15.0,
+        "tier_3_service": 12.0,
+        "all_time_median": 15.0
+    },
+    "sql queries": {
+        "tier_1_product": 25.0,
+        "tier_2_consulting": 15.5,
+        "tier_3_service": 8.25,
+        "all_time_median": 12.0
+    },
+    "microsoft_dynamics": {
+        "tier_1_product": 37.5,
+        "tier_2_consulting": 27.5,
+        "tier_3_service": 16.0,
+        "all_time_median": 25.0
+    },
+    "graphic_design": {
+        "tier_1_product": 27.5,
+        "tier_2_consulting": 18.0,
+        "tier_3_service": 4.5,
+        "all_time_median": 5.0
+    },
+    "os_systems": {
+        "tier_1_product": 26.25,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 15.0
+    },
+    "system design": {
+        "tier_1_product": 55.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 11.5,
+        "all_time_median": 25.0
+    },
+    "it_helpdesk_support": {
+        "tier_2_consulting": 16.0,
+        "tier_3_service": 5.0,
+        "all_time_median": 5.0
+    },
+    "monitoring": {
+        "tier_1_product": 17.5,
+        "tier_2_consulting": 17.5,
+        "tier_3_service": 8.5,
+        "all_time_median": 14.5
+    },
+    "hardware support": {
+        "tier_3_service": 4.25,
+        "all_time_median": 4.25
+    },
+    "postgresql": {
+        "tier_1_product": 35.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 15.0
+    },
+    "corporation": {
+        "tier_3_service": 5.25,
+        "all_time_median": 5.25
+    },
+    "rpa": {
+        "tier_2_consulting": 18.5,
+        "tier_3_service": 7.0,
+        "all_time_median": 11.5
+    },
+    "rest apis": {
+        "tier_1_product": 37.5,
+        "tier_2_consulting": 22.5,
+        "tier_3_service": 8.0,
+        "all_time_median": 15.0
+    },
+    "crm_marketing": {
+        "tier_1_product": 42.5,
+        "tier_2_consulting": 12.0,
+        "tier_3_service": 5.5,
+        "all_time_median": 12.0
+    },
+    "llm": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 9.0,
+        "all_time_median": 20.0
+    },
+    "data_visualization": {
+        "tier_1_product": 25.0,
+        "tier_2_consulting": 15.0,
+        "tier_3_service": 5.0,
+        "all_time_median": 15.0
+    },
+    "java": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 15.0
+    },
+    "business analyst": {
+        "tier_1_product": 20.0,
+        "tier_2_consulting": 14.5,
+        "tier_3_service": 10.0,
+        "all_time_median": 12.5
+    },
+    "gcp": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 15.0,
+        "all_time_median": 19.0
+    },
+    "sap": {
+        "tier_1_product": 40.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 13.0,
+        "all_time_median": 18.0
+    },
+    "airflow": {
+        "tier_1_product": 42.5,
+        "tier_2_consulting": 22.0,
+        "tier_3_service": 7.5,
+        "all_time_median": 17.0
+    },
+    "langchain": {
+        "tier_1_product": 35.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 9.5,
+        "all_time_median": 22.25
+    },
+    "golang": {
+        "tier_1_product": 25.0,
+        "tier_2_consulting": 12.5,
+        "tier_3_service": 15.0,
+        "all_time_median": 19.0
+    },
+    "frontend development": {
+        "tier_1_product": 32.5,
+        "tier_2_consulting": 14.5,
+        "tier_3_service": 8.75,
+        "all_time_median": 12.0
+    },
+    "servicenow": {
+        "tier_1_product": 24.5,
+        "tier_2_consulting": 21.25,
+        "tier_3_service": 8.5,
+        "all_time_median": 15.0
+    },
+    "zoho": {
+        "tier_3_service": 5.0,
+        "all_time_median": 5.0
+    },
+    "ci_cd": {
+        "tier_1_product": 29.0,
+        "tier_2_consulting": 22.0,
+        "tier_3_service": 10.5,
+        "all_time_median": 18.0
+    },
+    "agentic_ai": {
+        "tier_1_product": 35.0,
+        "tier_2_consulting": 19.0,
+        "tier_3_service": 10.5,
+        "all_time_median": 27.5
+    },
+    "api_development": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 22.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 17.5
+    },
+    "kubernetes": {
+        "tier_1_product": 25.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 11.5,
+        "all_time_median": 17.0
+    },
+    "project management": {
+        "tier_1_product": 25.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 12.0,
+        "all_time_median": 15.5
+    },
+    "data_warehousing": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 9.0,
+        "all_time_median": 15.0
+    },
+    "cloud_computing": {
+        "tier_1_product": 45.0,
+        "tier_2_consulting": 25.0,
+        "tier_3_service": 12.5,
+        "all_time_median": 25.0
+    },
+    "qa automation": {
+        "tier_1_product": 20.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 6.5,
+        "all_time_median": 15.0
+    },
+    "generative_ai": {
+        "tier_1_product": 32.5,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 20.0
+    },
+    "rest": {
+        "tier_1_product": 35.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 11.0,
+        "all_time_median": 19.0
+    },
+    "computer_science": {
+        "tier_1_product": 27.5,
+        "tier_2_consulting": 18.0,
+        "tier_3_service": 7.0,
+        "all_time_median": 17.5
+    },
+    "mobile_development": {
+        "tier_1_product": 20.0,
+        "tier_2_consulting": 15.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 18.0
+    },
+    "data_analysis": {
+        "tier_1_product": 25.0,
+        "tier_2_consulting": 15.0,
+        "tier_3_service": 6.5,
+        "all_time_median": 11.5
+    },
+    "end user": {
+        "tier_2_consulting": 13.5,
+        "tier_3_service": 6.0,
+        "all_time_median": 6.5
+    },
+    "qa_manual": {
+        "tier_1_product": 20.0,
+        "tier_2_consulting": 12.0,
+        "tier_3_service": 5.5,
+        "all_time_median": 7.0
+    },
+    "data_modeling": {
+        "tier_1_product": 33.75,
+        "tier_2_consulting": 24.0,
+        "tier_3_service": 11.5,
+        "all_time_median": 23.5
+    },
+    "sdlc": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 15.0,
+        "tier_3_service": 11.5,
+        "all_time_median": 15.0
+    },
+    "design": {
+        "tier_1_product": 27.5,
+        "tier_2_consulting": 27.5,
+        "tier_3_service": 6.0,
+        "all_time_median": 8.0
+    },
+    "html_css": {
+        "tier_1_product": 37.5,
+        "tier_2_consulting": 18.0,
+        "tier_3_service": 7.5,
+        "all_time_median": 10.0
+    },
+    "it_infrastructure": {
+        "tier_1_product": 57.5,
+        "tier_2_consulting": 25.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 10.0
+    },
+    "motion graphics": {
+        "tier_2_consulting": 9.0,
+        "tier_3_service": 6.0,
+        "all_time_median": 7.0
+    },
+    "pytorch": {
+        "tier_1_product": 42.5,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 19.5
+    },
+    "implementation": {
+        "tier_1_product": 41.25,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 12.0,
+        "all_time_median": 21.25
+    },
+    "business analysis": {
+        "tier_1_product": 20.0,
+        "tier_2_consulting": 11.5,
+        "tier_3_service": 7.0,
+        "all_time_median": 12.0
+    },
+    "aws": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 20.0
+    },
+    "php": {
+        "tier_1_product": 23.0,
+        "tier_2_consulting": 16.0,
+        "tier_3_service": 6.75,
+        "all_time_median": 8.5
+    },
+    "flask": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 18.0,
+        "tier_3_service": 6.0,
+        "all_time_median": 18.0
+    },
+    "api integration": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 21.0,
+        "tier_3_service": 5.5,
+        "all_time_median": 14.5
+    },
+    "ansible": {
+        "tier_1_product": 40.0,
+        "tier_2_consulting": 19.0,
+        "tier_3_service": 13.0,
+        "all_time_median": 16.25
+    },
+    "snowflake": {
+        "tier_1_product": 31.25,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 20.0
+    },
+    "hardware troubleshooting": {
+        "tier_3_service": 4.125,
+        "all_time_median": 4.125
+    },
+    "data_engineering": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 11.5,
+        "all_time_median": 20.0
+    },
+    "frontend_dev": {
+        "tier_1_product": 23.0,
+        "tier_2_consulting": 17.0,
+        "tier_3_service": 7.5,
+        "all_time_median": 9.75
+    },
+    "industrial_automation": {
+        "tier_2_consulting": 16.0,
+        "tier_3_service": 4.0,
+        "all_time_median": 5.25
+    },
+    "javascript": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 19.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 14.0
+    },
+    "backend development": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 15.0,
+        "tier_3_service": 8.25,
+        "all_time_median": 14.0
+    },
+    "git": {
+        "tier_1_product": 27.5,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 7.5,
+        "all_time_median": 15.0
+    },
+    "docker": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 17.0
+    },
+    "cpp": {
+        "tier_1_product": 25.0,
+        "tier_2_consulting": 15.5,
+        "tier_3_service": 7.5,
+        "all_time_median": 14.0
+    },
+    "networking_telecom": {
+        "tier_1_product": 35.0,
+        "tier_2_consulting": 14.0,
+        "tier_3_service": 6.0,
+        "all_time_median": 8.0
+    },
+    "oops": {
+        "tier_1_product": 55.0,
+        "tier_2_consulting": 18.0,
+        "tier_3_service": 7.75,
+        "all_time_median": 11.0
+    },
+    "shell scripting": {
+        "tier_1_product": 20.0,
+        "tier_2_consulting": 18.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 15.0
+    },
+    "devops": {
+        "tier_1_product": 22.5,
+        "tier_2_consulting": 22.0,
+        "tier_3_service": 12.0,
+        "all_time_median": 18.0
+    },
+    "power_bi": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 16.5,
+        "tier_3_service": 8.0,
+        "all_time_median": 12.5
+    },
+    "stakeholder management": {
+        "tier_1_product": 27.5,
+        "tier_2_consulting": 12.0,
+        "tier_3_service": 12.0,
+        "all_time_median": 15.0
+    },
+    "laptop support": {
+        "tier_3_service": 5.125,
+        "all_time_median": 5.125
+    },
+    "video editing": {
+        "tier_2_consulting": 11.0,
+        "tier_3_service": 4.0,
+        "all_time_median": 7.5
+    },
+    "langgraph": {
+        "tier_1_product": 35.0,
+        "tier_2_consulting": 21.0,
+        "tier_3_service": 14.5,
+        "all_time_median": 26.25
+    },
+    "tensorflow": {
+        "tier_1_product": 47.5,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 20.0
+    },
+    "erp": {
+        "tier_1_product": 55.0,
+        "tier_2_consulting": 16.0,
+        "tier_3_service": 5.0,
+        "all_time_median": 7.5
+    },
+    "interiors": {
+        "tier_3_service": 5.25,
+        "all_time_median": 5.25
+    },
+    "full_stack": {
+        "tier_1_product": 27.5,
+        "tier_2_consulting": 18.0,
+        "tier_3_service": 9.5,
+        "all_time_median": 14.0
+    },
+    "terraform": {
+        "tier_1_product": 40.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 14.0,
+        "all_time_median": 18.0
+    },
+    "spring": {
+        "tier_1_product": 42.5,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 9.5,
+        "all_time_median": 20.0
+    },
+    "it_management": {
+        "tier_1_product": 37.5,
+        "tier_2_consulting": 25.0,
+        "tier_3_service": 12.0,
+        "all_time_median": 15.0
+    },
+    "os installation": {
+        "tier_3_service": 3.5,
+        "all_time_median": 3.5
+    },
+    "nosql": {
+        "tier_1_product": 32.5,
+        "tier_2_consulting": 19.0,
+        "tier_3_service": 7.75,
+        "all_time_median": 18.0
+    },
+    "react_native": {
+        "tier_1_product": 32.5,
+        "tier_2_consulting": 15.0,
+        "tier_3_service": 6.0,
+        "all_time_median": 11.0
+    },
+    "3ds max": {
+        "tier_3_service": 5.5,
+        "all_time_median": 5.5
+    },
+    "tableau": {
+        "tier_1_product": 20.0,
+        "tier_2_consulting": 14.5,
+        "tier_3_service": 7.25,
+        "all_time_median": 11.5
+    },
+    "prompt engineering": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 19.0,
+        "tier_3_service": 7.0,
+        "all_time_median": 20.0
+    },
+    "angular": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 9.0,
+        "all_time_median": 15.0
+    },
+    "outlook configuration": {
+        "tier_3_service": 3.5,
+        "all_time_median": 3.5
+    },
+    "mongodb": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 17.5,
+        "tier_3_service": 7.25,
+        "all_time_median": 13.0
+    },
+    "troubleshooting": {
+        "tier_2_consulting": 16.0,
+        "tier_3_service": 6.0,
+        "all_time_median": 8.0
+    },
+    "python": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 9.5,
+        "all_time_median": 18.0
+    },
+    "sql": {
+        "tier_1_product": 30.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 15.0
+    },
+    "microsoft_office": {
+        "tier_1_product": 23.75,
+        "tier_2_consulting": 15.0,
+        "tier_3_service": 6.0,
+        "all_time_median": 7.25
+    },
+    "ui_ux": {
+        "tier_1_product": 25.0,
+        "tier_2_consulting": 14.0,
+        "tier_3_service": 4.75,
+        "all_time_median": 8.0
+    },
+    "nodejs": {
+        "tier_1_product": 40.0,
+        "tier_2_consulting": 15.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 14.0
+    },
+    "mvc": {
+        "tier_1_product": 26.25,
+        "tier_2_consulting": 25.0,
+        "tier_3_service": 7.25,
+        "all_time_median": 17.75
+    },
+    "software_architecture": {
+        "tier_1_product": 40.0,
+        "tier_2_consulting": 35.0,
+        "tier_3_service": 8.0,
+        "all_time_median": 25.0
+    },
+    "natural language": {
+        "tier_1_product": 35.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 12.0,
+        "all_time_median": 22.25
+    },
+    "communication skills": {
+        "tier_1_product": 20.0,
+        "tier_2_consulting": 11.0,
+        "tier_3_service": 4.0,
+        "all_time_median": 4.875
+    },
+    "deep_learning": {
+        "tier_1_product": 35.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 10.0,
+        "all_time_median": 20.0
+    },
+    "oracle": {
+        "tier_1_product": 28.75,
+        "tier_2_consulting": 17.5,
+        "tier_3_service": 8.0,
+        "all_time_median": 15.0
+    },
+    "spring_boot": {
+        "tier_1_product": 25.0,
+        "tier_2_consulting": 20.0,
+        "tier_3_service": 11.0,
+        "all_time_median": 17.75
+    },
+    "dotnet": {
+        "tier_1_product": 35.0,
+        "tier_2_consulting": 22.5,
+        "tier_3_service": 9.5,
+        "all_time_median": 15.0
+    },
+    "printer support": {
+        "tier_3_service": 3.75,
+        "all_time_median": 3.75
+    },
+    "bi_tools": {
+        "tier_1_product": 22.5,
+        "tier_2_consulting": 16.5,
+        "tier_3_service": 8.625,
+        "all_time_median": 15.0
+    }
+}
