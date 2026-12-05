@@ -1,131 +1,221 @@
-# TechCTC: ML-Driven Tech Compensation Estimator & Skill Valuation Pipeline
+# TrueCTC --- Indian Tech Market Value Estimator
 
-An end-to-end machine learning and data engineering project that scrapes, cleans, models, and analyzes compensation benchmarks across the Indian tech industry. Built using real-world job postings from Naukri.com, an XGBoost regression model with domain-aware skill encoding, and mathematical decay calibration for campus-to-industry career progression.
+An end-to-end machine learning project that estimates technology-role
+compensation in the Indian job market using job-posting data,
+skill-based features, company compensation tiers, and experience-aware
+calibration. The project includes a data collection and preparation
+workflow, an XGBoost regression model, and an interactive Streamlit
+application with skill-upgrade simulations.
 
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://python.org)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.60+-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io)
-[![XGBoost](https://img.shields.io/badge/XGBoost-3.3+-EB5424?logo=xgboost&logoColor=white)](https://xgboost.readthedocs.io)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Live Demo](https://img.shields.io/badge/Streamlit_App-Live_Demo-blue?logo=streamlit&logoColor=white)](https://truectc-salary-engine-zk67mm9tp9exiuvk2nfp3c.streamlit.app/)
+```{=html}
+<p align="center">
+```
+`<img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">`{=html}
+`<img src="https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">`{=html}
+`<img src="https://img.shields.io/badge/Model-XGBoost-EB5424?logo=xgboost&logoColor=white" alt="XGBoost">`{=html}
+`<img src="https://img.shields.io/badge/Status-Project-blue" alt="Project status">`{=html}
+```{=html}
+</p>
+```
+> **Live demo:** Add your Streamlit Community Cloud URL here after
+> deployment.
 
----
+------------------------------------------------------------------------
 
-## 📌 Project Overview
+## Table of contents
 
-Tech compensation in the Indian job market exhibits high variance driven by multiple interacting factors: years of experience, hiring company tier (product vs. service vs. consulting), specific tech stacks, and academic pedigree (college tier & branch for early-career professionals).
+-   [Overview](#overview)
+-   [Key features](#key-features)
+-   [How the system works](#how-the-system-works)
+-   [Data pipeline](#data-pipeline)
+-   [Feature engineering and model](#feature-engineering-and-model)
+-   [Model performance](#model-performance)
+-   [Compensation calibration](#compensation-calibration)
+-   [Skill-upgrade simulator](#skill-upgrade-simulator)
+-   [Tech stack](#tech-stack)
+-   [Repository structure](#repository-structure)
+-   [Run locally](#run-locally)
+-   [Docker](#docker)
+-   [Limitations](#limitations)
+-   [Future improvements](#future-improvements)
+-   [Disclaimer and data attribution](#disclaimer-and-data-attribution)
 
-Traditional salary calculators rely on simplistic static averages or broad surveys that fail to capture:
-1. **Tier-specific skill premiums** (e.g., Python pays differently at an IT services firm vs. a Tier-1 product unicorn).
-2. **High-dimensional skill sparsity** (traditional one-hot encoding fails on diverse tech skill combinations).
-3. **Career-stage pedigree decay** (college tier and branch strongly influence entry-level compensation but fade exponentially as industry experience grows).
+------------------------------------------------------------------------
 
-**TechCTC** solves these challenges through an end-to-end data pipeline:
-- Scrapes and parses **3,300+ salary-disclosed tech listings** from Naukri.com across ~1,600 search pages.
-- Canonicalizes 100+ raw skill variants and categorizes companies into 3 distinct compensation tiers.
-- Employs a **quadratic-weighted skill-to-salary encoding** that compresses multi-skill portfolios into compact, economically meaningful features.
-- Trains an **XGBoost regressor** achieving **$R^2 \approx 0.88$** and **MAE $\approx ₹2.90$ LPA** on held-out test data.
-- Integrates analytical **exponential decay multipliers** to calibrate compensation for freshers and experienced candidates.
-- Serves predictions and **marginal skill ROI simulations** via an interactive Streamlit application.
+## Overview
 
----
+Compensation in India's technology job market varies with several
+factors, including professional experience, employer type, technical
+skills, and (particularly for early-career candidates) educational
+background.
 
-## 🏗️ System Architecture & Data Flow
+A simple salary average cannot represent all of these differences.
+TrueCTC approaches the problem as a supervised regression task and
+combines a trained model with additional calibration logic.
 
-```mermaid
+The workflow documented in this repository processes job-posting data
+collected from Naukri.com. The project documentation and notebooks
+describe a corpus of more than 3,300 salary-disclosed listings,
+collected from approximately 1,600 search-result pages.
+
+### What the project aims to address
+
+-   **Employer-tier differences:** similar skills may be associated with
+    different compensation levels across product companies, consulting
+    firms, and IT services companies.
+-   **Skill combinations:** candidates typically have a portfolio of
+    skills rather than one isolated skill.
+-   **Career stage:** educational background can matter more at the
+    beginning of a career and less as professional experience grows.
+-   **Actionable skill insights:** users can explore how adding a skill
+    changes the model's estimated compensation.
+
+## Key features
+
+-   Estimates a compensation value from candidate and role-related
+    inputs.
+-   Uses an XGBoost regression model trained on engineered job-posting
+    data.
+-   Normalizes skill names and maps roles into technology domains.
+-   Uses company compensation tiers as a model feature.
+-   Applies experience-aware calibration for college tier and academic
+    branch.
+-   Includes a what-if skill simulator that compares predictions before
+    and after adding a skill.
+-   Provides four Jupyter notebooks documenting collection, extraction,
+    cleaning, feature engineering, and model training.
+
+## How the system works
+
+``` mermaid
 flowchart TD
-    subgraph Data_Collection ["Phase 1: Web Scraping & Ingestion"]
-        A[Naukri.com Search Pages\n~1,600 Pages] -->|Selenium + BeautifulSoup| B[Filtered Job Card URLs\njob_links.txt ~3,314 Links]
-        B -->|Selenium DOM Extraction| C[Raw Job Records\nfinal_market_data.jsonl]
-        C -->|SQLite Storage| D[(dataset.db / job_cards)]
-    end
-
-    subgraph Data_Engineering ["Phase 2: Cleaning & Feature Engineering"]
-        D --> E[Salary & Experience Parser]
-        E --> F[Skill Normalization & Filtering\nSynonym Canonicalization]
-        F --> G[Company Tier Classifier\nRate = Avg Salary / Avg Exp]
-        G --> H[Job Role Mapping\n7 Domain Roles]
-        H --> I[Salary Band Augmentation\nLow/Min & High/Max Pairs]
-        I --> J[(final_dataset.db / model_ready_jobs)]
-    end
-
-    subgraph Modeling ["Phase 3: Skill Encoding & ML Training"]
-        J --> K[Per-Skill Median Salary by Tier\nrecord.json]
-        K --> L[Quadratic Top-4 Skill Encoding\nskill_salary_avg + best_skill_salary]
-        L --> M[GroupShuffleSplit by job_id\nPrevents Augmentation Leakage]
-        M --> N[GridSearchCV Hyperparameter Tuning]
-        N --> O[Trained XGBoost Regressor\nsalary_engi_way2.pkl]
-    end
-
-    subgraph Inference ["Phase 4: Streamlit Deployment & What-If Simulation"]
-        O & K & P[domain_mapping.json] --> Q[Streamlit Web App\napp.py]
-        Q --> R[Base Salary Prediction]
-        R --> S[Exponential Decay Multiplier\nCollege Tier & Branch Calibration]
-        S --> T[Final CTC Band: ₹X.X - Y.Y LPA]
-        T --> U[Marginal Skill Upgrade Recommendations\nTop-3 High-ROI Skills]
-    end
+    A[Public job postings] --> B[Job-link collection]
+    B --> C[Job-detail extraction]
+    C --> D[Cleaning and validation]
+    D --> E[Skill normalization and role mapping]
+    E --> F[Feature engineering]
+    F --> G[XGBoost model training]
+    G --> H[Saved model]
+    H --> I[Streamlit application]
+    J[Skill compensation lookup] --> I
+    K[Domain-to-skill mapping] --> I
+    I --> L[Base compensation estimate]
+    L --> M[Experience and education calibration]
+    M --> N[Estimated CTC range]
+    I --> O[What-if skill comparison]
 ```
 
----
+## Data pipeline
 
-## 🔬 Data Pipeline & Methodology
+The workflow is split across four notebooks in
+[`Data_prep_Notebooks/`](./Data_prep_Notebooks/).
 
-The data pipeline and modeling workflows are organized into 4 modular Jupyter Notebooks in [`Data_prep_Notebooks/`](./Data_prep_Notebooks/):
+### 1. Collect job-card links
 
-### 1. Link Harvesting (`Step1_get_valid_jobcard_links.ipynb`)
-- Traverses 1,599 Naukri.com search result pages across 4 key tech function areas (IT Software, DevOps/Cloud, Data/Analytics, Enterprise).
-- Employs **Selenium WebDriver** and **BeautifulSoup** to parse dynamic React DOM elements.
-- Filters strictly for job cards with explicitly disclosed compensation bands (`sal-wrap` selector present), eliminating uninformative "Not Disclosed" listings.
-- Deduplicates URLs using an in-memory hash set and exports **3,314 unique listing URLs** to `job_links.txt`.
+**Notebook:** `Step1_get_valid_jobcard_links.ipynb`
 
-### 2. Deep Detail Extraction (`Step2_get_job_details_from_links.ipynb`)
-- Programmatically navigates to each extracted job URL with automated delay throttling (`random.uniform(0.5, 1.0)s`) to respect server load.
-- Extracts structured fields:
-  - `title`: Role designation
-  - `company`: Employer name and review metadata
-  - `salary_raw`: String compensation range (e.g., `"15-19 Lacs P.A."`, `"80 Lacs-1.25 Cr P.A."`)
-  - `experience`: Required experience range (e.g., `"6 - 11 years"`, `"6 Months - 2 Yrs"`)
-  - `location`: Work location / multi-city tags
-  - `skills`: Tagged skill labels
-- Streams data incrementally to `final_market_data.jsonl` ensuring crash recovery and zero data loss.
+-   Traverses search-result pages across technology-related job
+    categories.
+-   Uses Selenium and BeautifulSoup to inspect dynamically rendered job
+    cards.
+-   Filters for listings with disclosed salary information.
+-   Deduplicates collected job URLs.
 
-### 3. Cleaning & Feature Engineering (`Step3_eda_Feature_enginerring_extraction.ipynb`)
-- **Skill Normalization:** Canonicalizes 100+ raw variations into standard tokens (e.g., `react.js` $\to$ `react`, `azure openai` $\to$ `large language`, `html5` $\to$ `html_css`). Filters out rare skills appearing fewer than 17 times in the corpus, leaving ~130 robust canonical skills.
-- **Salary & Experience Parsing:** Converts raw strings into numeric floats in LPA (Lakhs Per Annum) and years.
-- **Company Tier Segmentation:** Computes a company pay-rate metric:
-  $$\text{Pay Rate} = \frac{\text{Mean Disclosed Salary}}{\text{Mean Experience Requirement}}$$
-  Companies are segmented into 3 market tiers:
-  - **Tier 1 (Product / Unicorn):** Pay rate $\ge 85^{\text{th}}$ percentile AND mean salary $> ₹12.5$ LPA.
-  - **Tier 2 (Consulting / Global MNC):** Pay rate $\ge 45^{\text{th}}$ percentile AND mean salary $> ₹8.5$ LPA.
-  - **Tier 3 (IT Services / Mass Recruiter):** Baseline tier.
-- **Role Categorization:** Maps job titles via regex rules into 7 canonical tech domains:
-  1. `Data_Ai_and_Analytics`
-  2. `Software_Engineering_and_QA`
-  3. `Cloud_Devops_Security`
-  4. `Erp_Crm_and_Enterprise`
-  5. `UI_UX_and_Design`
-  6. `It_Infrastructure_And_Network`
-  7. `Others`
-- **Data Augmentation:** Deconstructs each job posting into dual training observations—$(\text{Min Exp}, \text{Low Salary})$ and $(\text{Max Exp}, \text{High Salary})$—yielding 4,466 training points capturing the complete compensation envelope.
+The original README records approximately 1,599 search pages and 3,314
+unique job URLs for this collection run.
 
-### 4. Skill Encoding & Model Training (`Step4_make_model.ipynb`)
+### 2. Extract job details
 
-#### Quadratic Top-4 Skill Encoding
-Instead of high-dimensional one-hot vectors (130+ sparse binary columns), skills are transformed into market salary signals based on per-skill, per-tier median salaries ($S_i$ from `record.json`):
+**Notebook:** `Step2_get_job_details_from_links.ipynb`
 
-- **Top-4 Weighted Skill Pay (`skill_salary_avg`):**
-  $$S_{\text{avg}} = \frac{\sum_{i=1}^{\min(4, k)} S_{(i)}^2}{\sum_{i=1}^{\min(4, k)} S_{(i)}}$$
+Extracts structured information from job listings, including:
 
-- **Single Highest Skill Pay (`best_skill_salary`):**
-  $$S_{\text{best}} = \max(S_1, S_2, \dots, S_k)$$
+-   Job title
+-   Company
+-   Disclosed salary
+-   Required experience
+-   Location
+-   Tagged skills
 
-Where $S_{(i)}$ represents the descending-ordered median salaries of the candidate's skills at the given company tier. The quadratic weighting prioritizes top-tier, high-value skills over commoditized ones.
+The notebook documents incremental data writing to support recovery if
+extraction is interrupted.
 
-#### Training Setup & Leakage Prevention
-- **GroupShuffleSplit:** Split on `job_id` ensures that both augmented points from the same original job listing remain strictly within either the train or test set.
-- **Model:** XGBoost Regressor tuned via 3-fold cross-validated grid search.
+### 3. Clean data and engineer features
 
-```python
-xgb_model = XGBRegressor(
+**Notebook:** `Step3_eda_Feature_enginerring_extraction.ipynb`
+
+The documented preparation workflow includes:
+
+-   Parsing salary ranges into LPA values.
+-   Converting experience ranges into years.
+-   Canonicalizing skill-name variations.
+-   Filtering infrequent skills.
+-   Categorizing companies into three compensation tiers.
+-   Mapping job titles into seven broad technology domains.
+-   Expanding salary and experience ranges into lower-bound and
+    upper-bound training observations.
+
+The seven role domains documented in the workflow are:
+
+1.  `Data_Ai_and_Analytics`
+2.  `Software_Engineering_and_QA`
+3.  `Cloud_Devops_Security`
+4.  `Erp_Crm_and_Enterprise`
+5.  `UI_UX_and_Design`
+6.  `It_Infrastructure_And_Network`
+7.  `Others`
+
+### 4. Encode skills and train the model
+
+**Notebook:** `Step4_make_model.ipynb`
+
+This notebook documents the skill-based feature construction, train/test
+split, hyperparameter search, and XGBoost model training.
+
+## Feature engineering and model
+
+### Skill-based compensation features
+
+Instead of creating a large sparse one-hot feature for every skill, the
+pipeline uses per-skill median compensation values, segmented by company
+tier.
+
+For the selected skills, the workflow calculates:
+
+-   **`skill_salary_avg`:** a quadratic-weighted average of the
+    highest-valued skill compensation signals (up to four).
+-   **`best_skill_salary`:** the highest individual skill compensation
+    signal.
+
+For the top (m = `\min`{=tex}(4,k)) skill values ordered from highest to
+lowest:
+
+\[ S\_{`\mathrm{avg}`{=tex}} = `\frac{\sum_{i=1}^{m} S_{(i)}^2}`{=tex}
+{`\sum`{=tex}*{i=1}\^{m} S*{(i)}} \]
+
+\[ S\_{`\mathrm{best}`{=tex}} = `\max`{=tex}(S_1,S_2,`\ldots`{=tex},S_k)
+\]
+
+Here, (S_i) is the median compensation value associated with a skill for
+the selected company tier.
+
+### Training and validation approach
+
+The documented training workflow uses:
+
+-   **Estimator:** XGBoost Regressor
+-   **Hyperparameter tuning:** GridSearchCV with three-fold
+    cross-validation
+-   **Data splitting:** GroupShuffleSplit grouped by job ID
+
+Grouping by job ID is intended to keep the two augmented observations
+derived from the same original job listing together in either the
+training or test split, reducing augmentation leakage.
+
+The notebook documents the following model configuration:
+
+``` python
+XGBRegressor(
     n_estimators=500,
     learning_rate=0.05,
     max_depth=3,
@@ -136,142 +226,221 @@ xgb_model = XGBRegressor(
 )
 ```
 
----
+## Model performance
 
-## 📈 Model Performance & Validation
+The supplied project documentation reports the following regression
+results:
 
-### Regression Metrics
-| Split | Mean Absolute Error (MAE) | $R^2$ Score |
-|:---|:---:|:---:|
-| **Train Set** | ₹ 2.705 LPA | 0.900 |
-| **Test Set (Held-Out)** | **₹ 2.900 LPA** | **0.877** |
+  Dataset split     Mean Absolute Error (MAE)   R² score
+  --------------- --------------------------- ----------
+  Training                         ₹2.705 LPA      0.900
+  Held-out test                    ₹2.900 LPA      0.877
 
-### Feature Importances
-| Feature | Importance | Description |
-|:---|:---:|:---|
-| `experience` | **35.2%** | Total years of relevant professional experience |
-| `company_tier` | **31.7%** | Target employer compensation tier (Tier 1/2/3) |
-| `skill_salary_avg` | **18.3%** | Quadratic-weighted average of top-4 skill market values |
-| `best_skill_salary` | **13.8%** | Maximum individual skill market value |
-| `job_role` | **1.1%** | Broad domain category |
+The reported feature importances are:
 
----
+  Feature                 Importance
+  --------------------- ------------
+  `experience`                 35.2%
+  `company_tier`               31.7%
+  `skill_salary_avg`           18.3%
+  `best_skill_salary`          13.8%
+  `job_role`                    1.1%
 
-## 📐 Post-Processing & Calibration Formulas
+These figures are the metrics recorded in the project's current
+documentation. They should be interpreted in the context of the
+collected listings, feature definitions, and validation split---not as a
+guarantee of an individual's offer or market salary.
 
-Because public job postings represent industry hiring rather than campus placement packages, analytical calibration multipliers are applied to bridge the gap between academic background and professional tenure:
+## Compensation calibration
 
-### College Tier & Branch Calibration (Freshers / Students)
-For freshers, campus placement statistics establish baseline multipliers (relative to Tier-2 mechanical baseline):
-- **College Tier Weights ($W_{\text{tier}}$):** Tier 1: `1.489` | Tier 2: `1.000` | Tier 3: `0.657`
-- **Branch Weights ($W_{\text{branch}}$):** CSE/IT: `1.793` | ECE: `1.379` | EEE: `1.137` | Chemical: `1.051` | Mechanical: `1.000` | Metallurgy: `0.896` | Civil: `0.827`
+The project applies post-processing to the model output to account for
+educational background and career stage.
 
-$$M_{\text{raw}} = W_{\text{tier}} \times W_{\text{branch}}$$
+### Fresher / student calibration
 
-$$M_{\text{effective}} = 1.0 + (M_{\text{raw}} - 1.0) \times e^{-0.3 \times \max(0, \, \text{Experience} - 2.0)}$$
+The original methodology documents college-tier weights and branch
+weights, then combines them into a raw multiplier:
 
-### Experience Decay (Experienced Professionals)
-For professionals with $< 8$ years of experience, the college tier effect decays exponentially as industry track record supersedes academic brand:
+\[ M\_{`\mathrm{raw}`{=tex}} = W\_{`\mathrm{tier}`{=tex}}
+`\times `{=tex}W\_{`\mathrm{branch}`{=tex}} \]
 
-$$M_{\text{effective}} = 1.0 + (W_{\text{tier}} - 1.0) \times e^{-0.3 \times \text{Experience}}$$
+The effective multiplier is designed to move toward 1 as professional
+experience increases:
 
-$$\text{Final Predicted CTC} = \text{Model Prediction} \times M_{\text{effective}}$$
+\[ M\_{`\mathrm{effective}`{=tex}} = 1 + (M\_{`\mathrm{raw}`{=tex}} - 1)
+e\^{-0.3`\max`{=tex}(0,`\mathrm{Experience}`{=tex}-2)} \]
 
----
+### Experienced-professional calibration
 
-## 💡 What-If Skill Simulator & Marginal ROI
+For experienced candidates, the documented college-tier adjustment
+decays exponentially with experience:
 
-The inference engine in `app.py` implements marginal skill optimization:
-1. Identifies all unselected skills within the user's selected domain role from `domain_mapping.json`.
-2. Evaluates the candidate's feature vector with each candidate skill added individually:
-   $$\Delta \text{CTC}_s = \text{Predict}(\text{Skills} \cup \{s\}) - \text{Predict}(\text{Skills})$$
-3. Ranks skills where $\Delta \text{CTC}_s > 0$ and presents the **Top 3 Highest-ROI Skill Upgrades** to show the most lucrative technologies to learn next.
+\[ M\_{`\mathrm{effective}`{=tex}} = 1 + (W\_{`\mathrm{tier}`{=tex}} -
+1)e\^{-0.3`\mathrm{Experience}`{=tex}} \]
 
----
+The final estimate is calculated as:
 
-## 💻 Tech Stack & Dependencies
+\[ `\mathrm{Final\ CTC}`{=tex} =
+`\mathrm{Model\ Prediction}`{=tex}`\times `{=tex}M\_{`\mathrm{effective}`{=tex}}
+\]
 
-- **Data Sourcing:** `selenium`, `beautifulsoup4`, `requests`, `tqdm`
-- **Data Engineering & Storage:** `pandas`, `numpy`, `sqlite3`
-- **Machine Learning & Tuning:** `xgboost`, `scikit-learn`, `joblib`
-- **Interpretability & Visualization:** `shap`, `matplotlib`, `seaborn`, `plotly`
-- **Web Application:** `streamlit`
-- **Package Management:** `uv` / `pip`
+These multipliers are analytical assumptions used by this project; they
+are not universal industry standards.
 
----
+## Skill-upgrade simulator
 
-## 📂 Repository Structure
+The Streamlit application includes a what-if comparison for skills.
 
-```
-TechCTC_Github/
+For each eligible skill not already selected, the app can compare the
+baseline prediction with a prediction after adding that skill:
+
+\[ `\Delta `{=tex}`\mathrm{CTC}`{=tex}\_s =
+`\mathrm{Predict}`{=tex}(`\mathrm{Skills}`{=tex}`\cup`{=tex}{s}) -
+`\mathrm{Predict}`{=tex}(`\mathrm{Skills}`{=tex}) \]
+
+The application can then show the top three positive estimated changes
+as potential skill-upgrade suggestions.
+
+A positive modelled change is not a promise that learning a skill will
+produce the same increase in a real job offer. It is a model-based
+comparison under the selected inputs.
+
+## Tech stack
+
+  Area                         Tools
+  ---------------------------- -----------------------------------
+  Language                     Python
+  Data collection              Selenium, BeautifulSoup, Requests
+  Data processing              Pandas, NumPy
+  Storage / querying           SQLite
+  Machine learning             XGBoost, scikit-learn
+  Model serialization          Joblib / pickle
+  Analysis and visualization   Matplotlib, Seaborn, Plotly, SHAP
+  Application                  Streamlit
+  Environment / dependencies   `venv`, pip, uv
+  Containerization             Docker
+
+## Repository structure
+
+``` text
+truectc-indian-tech-market-value-estimator/
 ├── Data_prep_Notebooks/
-│   ├── Step1_get_valid_jobcard_links.ipynb           # Scraping ~3.3k job URLs from Naukri
-│   ├── Step2_get_job_details_from_links.ipynb        # Extracting titles, salaries, skills, experience
-│   ├── Step3_eda_Feature_enginerring_extraction.ipynb # Normalization, tiering, SQLite export
-│   └── Step4_make_model.ipynb                        # XGBoost training, CV, metrics, calibration
-│
-├── app.py                      # Streamlit application with inference & skill simulator
-├── salary_engi_way2.pkl        # Serialized trained XGBoost model (~589 KB)
-├── record.json                 # Per-skill, per-tier median compensation lookup table
-├── domain_mapping.json         # Domain role to canonical skills taxonomy
-├── final_market_data.jsonl     # Extracted raw scraped job listings (~3,314 records)
-├── job_links.txt               # Extracted unique job listing URLs
-├── dataset.db                  # SQLite database: raw scraped job records
-├── final_dataset.db            # SQLite database: cleaned & engineered model data
-│
-├── Dockerfile                  # Container definition for reproducible deployment
-├── pyproject.toml              # Project dependency declarations (uv managed)
-├── requirements.txt            # Traditional requirements lockfile
-└── README.md                   # Project technical documentation
+│   ├── Step1_get_valid_jobcard_links.ipynb
+│   ├── Step2_get_job_details_from_links.ipynb
+│   ├── Step3_eda_Feature_enginerring_extraction.ipynb
+│   └── Step4_make_model.ipynb
+├── app.py
+├── salary_engi_way2.pkl
+├── record.json
+├── domain_mapping.json
+├── requirements.txt
+├── pyproject.toml
+├── uv.lock
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+└── README.md
 ```
 
----
+The notebooks describe intermediate collection and processing outputs.
+Those generated files are not shown in the repository tree above unless
+they are committed to the repository.
 
-## 🚀 Setup & Execution
+## Run locally
 
-### Option 1: Local Setup with `uv` (Recommended)
+### 1. Clone the repository
 
-```bash
-# Clone the repository
-git clone https://github.com/101ayushraj/TrueCTC-Salary-Engine.git
-cd TrueCTC-Salary-Engine
-
-# Install dependencies using uv
-pip install uv
-uv sync
-
-# Launch the Streamlit app
-uv run streamlit run app.py
+``` bash
+git clone https://github.com/deepeshkumar81311/truectc-indian-tech-market-value-estimator.git
+cd truectc-indian-tech-market-value-estimator
 ```
 
-### Option 2: Local Setup with `pip`
+### 2. Create and activate a virtual environment
 
-```bash
-# Create and activate virtual environment
-python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+**Windows PowerShell**
 
-# Install dependencies
-pip install -r requirements.txt
-
-# Run application
-streamlit run app.py
+``` powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-The application will be accessible at `http://localhost:8501`.
+**macOS / Linux**
 
-### Option 3: Docker Container
-
-```bash
-# Build the Docker image
-docker build -t techctc-engine .
-
-# Run container on port 8501
-docker run -p 8501:8501 techctc-engine
+``` bash
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
----
+### 3. Install dependencies
 
-## 📄 License & Attribution
+``` bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
 
-This project is licensed under the [MIT License](LICENSE). Data collected from publicly available listings on Naukri.com strictly for academic, research, and educational demonstration purposes.
+### 4. Start the application
+
+``` bash
+python -m streamlit run app.py
+```
+
+Open the local URL printed in the terminal (normally
+`http://localhost:8501`).
+
+> Ensure that `salary_engi_way2.pkl`, `record.json`, and
+> `domain_mapping.json` remain in the project root. The application uses
+> these files at runtime.
+
+## Docker
+
+A `Dockerfile` is included for container-based execution.
+
+``` bash
+docker build -t truectc .
+docker run -p 8501:8501 truectc
+```
+
+Then open `http://localhost:8501`.
+
+## Limitations
+
+-   The model learns from salary information disclosed in the collected
+    job postings; undisclosed listings are not represented in the same
+    way.
+-   Job-posting compensation is not identical to an accepted offer,
+    total rewards, or campus placement outcome.
+-   Coverage and sample sizes can vary by role, skill, employer,
+    location, and time.
+-   Company tiers, skill-value lookups, and educational-background
+    multipliers are project-specific engineered assumptions.
+-   The skill simulator measures changes in model output, not causal
+    salary gains from learning a skill.
+-   Predictions should be treated as estimates for exploration, not as
+    salary guarantees or financial/career promises.
+
+## Future improvements
+
+-   Refresh the job-posting dataset periodically and track changes over
+    time.
+-   Expand coverage across locations, job families, and employer
+    categories.
+-   Add stronger temporal and geographic validation.
+-   Compare additional regression models and calibration strategies.
+-   Add model explainability and prediction-uncertainty information to
+    the application.
+-   Automate data-quality checks and model retraining.
+-   Publish a documented live deployment link and application
+    screenshots.
+
+## Disclaimer and data attribution
+
+This project is an educational and portfolio-oriented machine learning
+application. Job-listing information is attributed to Naukri.com, the
+source referenced by the collection notebooks. This repository does not
+claim affiliation with or endorsement by Naukri.com.
+
+Collection and reuse of website data must comply with the source
+website's terms, applicable law, and any access restrictions. The
+estimates produced by TrueCTC are informational only and should not be
+treated as guaranteed compensation, recruitment advice, or an offer from
+an employer.
