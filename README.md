@@ -136,18 +136,6 @@ For the selected skills, the workflow calculates:
 -   **`best_skill_salary`:** the highest individual skill compensation
     signal.
 
-For the top (m = `\min`{=tex}(4,k)) skill values ordered from highest to
-lowest:
-
-\[ S\_{`\mathrm{avg}`{=tex}} = `\frac{\sum_{i=1}^{m} S_{(i)}^2}`{=tex}
-{`\sum`{=tex}*{i=1}\^{m} S*{(i)}} \]
-
-\[ S\_{`\mathrm{best}`{=tex}} = `\max`{=tex}(S_1,S_2,`\ldots`{=tex},S_k)
-\]
-
-Here, (S_i) is the median compensation value associated with a skill for
-the selected company tier.
-
 ### Training and validation approach
 
 The documented training workflow uses:
