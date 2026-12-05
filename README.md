@@ -7,41 +7,10 @@ calibration. The project includes a data collection and preparation
 workflow, an XGBoost regression model, and an interactive Streamlit
 application with skill-upgrade simulations.
 
-```{=html}
-<p align="center">
-```
-`<img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">`{=html}
-`<img src="https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">`{=html}
-`<img src="https://img.shields.io/badge/Model-XGBoost-EB5424?logo=xgboost&logoColor=white" alt="XGBoost">`{=html}
-`<img src="https://img.shields.io/badge/Status-Project-blue" alt="Project status">`{=html}
-```{=html}
-</p>
-```
 > **Live demo:** Add your Streamlit Community Cloud URL here after
 > deployment.
 
 ------------------------------------------------------------------------
-
-## Table of contents
-
--   [Overview](#overview)
--   [Key features](#key-features)
--   [How the system works](#how-the-system-works)
--   [Data pipeline](#data-pipeline)
--   [Feature engineering and model](#feature-engineering-and-model)
--   [Model performance](#model-performance)
--   [Compensation calibration](#compensation-calibration)
--   [Skill-upgrade simulator](#skill-upgrade-simulator)
--   [Tech stack](#tech-stack)
--   [Repository structure](#repository-structure)
--   [Run locally](#run-locally)
--   [Docker](#docker)
--   [Limitations](#limitations)
--   [Future improvements](#future-improvements)
--   [Disclaimer and data attribution](#disclaimer-and-data-attribution)
-
-------------------------------------------------------------------------
-
 ## Overview
 
 Compensation in India's technology job market varies with several
@@ -84,26 +53,6 @@ collected from approximately 1,600 search-result pages.
     and after adding a skill.
 -   Provides four Jupyter notebooks documenting collection, extraction,
     cleaning, feature engineering, and model training.
-
-## How the system works
-
-``` mermaid
-flowchart TD
-    A[Public job postings] --> B[Job-link collection]
-    B --> C[Job-detail extraction]
-    C --> D[Cleaning and validation]
-    D --> E[Skill normalization and role mapping]
-    E --> F[Feature engineering]
-    F --> G[XGBoost model training]
-    G --> H[Saved model]
-    H --> I[Streamlit application]
-    J[Skill compensation lookup] --> I
-    K[Domain-to-skill mapping] --> I
-    I --> L[Base compensation estimate]
-    L --> M[Experience and education calibration]
-    M --> N[Estimated CTC range]
-    I --> O[What-if skill comparison]
-```
 
 ## Data pipeline
 
@@ -250,53 +199,6 @@ These figures are the metrics recorded in the project's current
 documentation. They should be interpreted in the context of the
 collected listings, feature definitions, and validation split---not as a
 guarantee of an individual's offer or market salary.
-
-## Compensation calibration
-
-The project applies post-processing to the model output to account for
-educational background and career stage.
-
-### Fresher / student calibration
-
-The original methodology documents college-tier weights and branch
-weights, then combines them into a raw multiplier:
-
-\[ M\_{`\mathrm{raw}`{=tex}} = W\_{`\mathrm{tier}`{=tex}}
-`\times `{=tex}W\_{`\mathrm{branch}`{=tex}} \]
-
-The effective multiplier is designed to move toward 1 as professional
-experience increases:
-
-\[ M\_{`\mathrm{effective}`{=tex}} = 1 + (M\_{`\mathrm{raw}`{=tex}} - 1)
-e\^{-0.3`\max`{=tex}(0,`\mathrm{Experience}`{=tex}-2)} \]
-
-### Experienced-professional calibration
-
-For experienced candidates, the documented college-tier adjustment
-decays exponentially with experience:
-
-\[ M\_{`\mathrm{effective}`{=tex}} = 1 + (W\_{`\mathrm{tier}`{=tex}} -
-1)e\^{-0.3`\mathrm{Experience}`{=tex}} \]
-
-The final estimate is calculated as:
-
-\[ `\mathrm{Final\ CTC}`{=tex} =
-`\mathrm{Model\ Prediction}`{=tex}`\times `{=tex}M\_{`\mathrm{effective}`{=tex}}
-\]
-
-These multipliers are analytical assumptions used by this project; they
-are not universal industry standards.
-
-## Skill-upgrade simulator
-
-The Streamlit application includes a what-if comparison for skills.
-
-For each eligible skill not already selected, the app can compare the
-baseline prediction with a prediction after adding that skill:
-
-\[ `\Delta `{=tex}`\mathrm{CTC}`{=tex}\_s =
-`\mathrm{Predict}`{=tex}(`\mathrm{Skills}`{=tex}`\cup`{=tex}{s}) -
-`\mathrm{Predict}`{=tex}(`\mathrm{Skills}`{=tex}) \]
 
 The application can then show the top three positive estimated changes
 as potential skill-upgrade suggestions.
