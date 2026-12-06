@@ -1,5 +1,3 @@
-🚀 **Live Demo:** [Try TrueCTC Here](https://deepeshkumar81311-truectc-indian-tech-market-value-e-app-lub5er.streamlit.app/)
-
 # TrueCTC --- Indian Tech Market Value Estimator
 
 An end-to-end machine learning project that estimates technology-role
@@ -9,8 +7,8 @@ calibration. The project includes a data collection and preparation
 workflow, an XGBoost regression model, and an interactive Streamlit
 application with skill-upgrade simulations.
 
-> **Live demo:** Add your Streamlit Community Cloud URL here after
-> deployment.
+> **Live demo:**[Try TrueCTC Here](https://deepeshkumar81311-truectc-indian-tech-market-value-e-app-lub5er.streamlit.app/)
+
 
 ------------------------------------------------------------------------
 ## Overview
