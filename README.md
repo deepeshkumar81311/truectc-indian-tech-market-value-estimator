@@ -9,6 +9,7 @@ application with skill-upgrade simulations.
 
 > **Live demo:**[Try TrueCTC Here](https://deepeshkumar81311-truectc-indian-tech-market-value-e-app-lub5er.streamlit.app/)
 
+<img width="921" height="618" alt="Screenshot 2026-12-05 182929" src="https://github.com/user-attachments/assets/b364dfe9-fd41-4aff-a69f-ef0a7f852939" />
 
 ------------------------------------------------------------------------
 ## Overview
